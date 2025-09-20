@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROTA - Brasilândia RP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #FFD700;
+            --primary-orange: #FF8C00;
+            --dark-blue: #0B1426;
+            --darker-blue: #050B16;
+            --accent-red: #DC143C;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 215, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--darker-blue) 0%, var(--dark-blue) 50%, #1a1a2e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animação de fundo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 140, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 70%, rgba(220, 20, 60, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgMove 20s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Premium */
+        header {
+            background: rgba(5, 11, 22, 0.95);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--primary-gold);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-orange));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--darker-blue);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        .logo h1 {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-orange));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 10px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 50%;
+            background: linear-gradient(90deg, var(--primary-gold), var(--primary-orange));
+            transition: all 0.4s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section Premium */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: 
+                linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect fill="%23050B16" width="100%" height="100%"/><g fill="%23FFD700" opacity="0.05"><polygon points="100,100 200,50 300,100 250,200 150,200"/><polygon points="700,300 800,250 900,300 850,400 750,400"/><polygon points="200,700 300,650 400,700 350,800 250,800"/></g></svg>');
+            background-size: cover;
+            overflow: hidden;
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { top: 60%; left: 20%; animation-delay: 2s; }
+        .particle:nth-child(3) { top: 40%; left: 80%; animation-delay: 4s; }
+        .particle:nth-child(4) { top: 80%; left: 70%; animation-delay: 1s; }
+        .particle:nth-child(5) { top: 10%; left: 90%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+        }
+
+        .hero-content {
+            text-align: center;
+            animation: heroEnter 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255, 215, 0, 0.2);
+            border: 1px solid var(--primary-gold);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-orange), var(--accent-red));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+            font-weight: 900;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-gold);
+            font-weight: 300;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-orange));
+            color: var(--darker-blue);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+        }
+
+        .cta-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 2px solid var(--primary-gold);
+        }
+
+        .cta-secondary:hover {
+            background: var(--primary-gold);
+            color: var(--darker-blue);
+        }
+
+        @keyframes heroEnter {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections Premium */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 3.5rem;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-orange));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--primary-orange));
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 215, 0, 0.2);
+            border-color: var(--primary-gold);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .card h3 {
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* Formulário Premium */
+        .form-section {
+            background: linear-gradient(135deg, var(--darker-blue), var(--dark-blue));
+            padding: 100px 0;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 4rem;
+            border-radius: 25px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-gold);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background-color: #1a1a2e;
+            color: #ffffff;
+            padding: 10px;
+            border: none;
+        }
+
+        .form-group select option:hover {
+            background-color: rgba(255, 215, 0, 0.2);
+        }
+
+        .form-group select option:checked {
+            background-color: var(--primary-gold);
+            color: #000000;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            transform: scale(1.02);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            transform: scale(1.2);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-orange));
+            color: var(--darker-blue);
+            border: none;
+            padding: 18px 50px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Hierarquia Premium */
+        .hierarchy {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .hierarchy h3 {
+            color: var(--primary-gold);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .rank {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-gold);
+            transition: all 0.3s ease;
+        }
+
+        .rank:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateX(10px);
+        }
+
+        .rank-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .rank-abbr {
+            color: var(--primary-orange);
+            font-weight: 700;
+            background: rgba(255, 140, 0, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        /* Stats Premium */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 3px solid var(--primary-gold);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .stat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 1s;
+        }
+
+        .stat:hover::before {
+            left: 100%;
+        }
+
+        .stat:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--primary-gold);
+            display: block;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        footer {
+            background: var(--darker-blue);
+            text-align: center;
+            padding: 4rem 0;
+            border-top: 3px solid var(--primary-gold);
+            position: relative;
+        }
+
+        /* Admin Panel Styles */
+        .admin-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: none;
+            overflow-y: auto;
+        }
+
+        .admin-panel {
+            max-width: 1200px;
+            margin: 2rem auto;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--primary-gold);
+            padding-bottom: 1rem;
+        }
+
+        .admin-title {
+            font-family: 'Orbitron', monospace;
+            color: var(--primary-gold);
+            font-size: 2rem;
+        }
+
+        .close-admin {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-orange));
+            color: var(--darker-blue);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .submissions-container {
+            display: none;
+        }
+
+        .submission-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .submission-header {
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-orange));
+            color: var(--darker-blue);
+            padding: 1rem 2rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .submission-body {
+            padding: 2rem;
+        }
+
+        .submission-field {
+            margin-bottom: 1rem;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .field-label {
+            color: var(--primary-gold);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .field-value {
+            color: white;
+            line-height: 1.4;
+        }
+
+        .submission-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .approve-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .reject-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .pending-btn {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats-admin {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-admin {
+            background: var(--glass);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+        }
+
+        .stat-admin-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-gold);
+        }
+
+        .submission-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-pending { background: #ffc107; color: #000; }
+        .status-approved { background: #28a745; color: white; }
+        .status-rejected { background: #dc3545; color: white; }
+
+        .footer-content h2 {
+            font-family: 'Orbitron', monospace;
+            color: var(--primary-gold);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: inline-block;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #5865f2, #7289da);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            font-weight: 500;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(88, 101, 242, 0.4);
+        }
+
+        /* Mobile Responsivo */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 3rem;
+            }
+            
+            .grid, .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .form-container {
+                padding: 2rem;
+                margin: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <h1>ROTA</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#hierarquia">Hierarquia</a></li>
+                <li><a href="#material-estudos">Material de Estudos</a></li>
+                <li><a href="#formulario">Formulário</a></li>
+                <li><a href="#recrutamento">Recrutamento</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="#" onclick="showAdminPanel()" style="color: rgba(255,215,0,0.3);">🔐</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">🎖️ TROPA DE ELITE</div>
+                <h2>ROTA</h2>
+                <div class="hero-subtitle">Rondas Ostensivas Tobias de Aguiar</div>
+                <p>A mais respeitada unidade de elite do Brasilândia RP. Servindo com honra, protegendo com coragem.</p>
+                <div class="cta-buttons">
+                    <a href="#formulario" class="cta-button">⚡ CANDIDATAR-SE AGORA</a>
+                    <a href="#sobre" class="cta-button cta-secondary">📋 SAIBA MAIS</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="section">
+        <div class="container">
+            <h2 class="section-title">Sobre a ROTA</h2>
+            <p class="section-subtitle">Excelência operacional, disciplina militar e comprometimento absoluto com a segurança pública</p>
+            <div class="grid">
+                <div class="card">
+                    <span class="card-icon">🎯</span>
+                    <h3>Nossa Missão</h3>
+                    <p>Manter a ordem pública e combater a criminalidade com excelência, profissionalismo e dedicação máxima no servidor Brasilândia RP, sendo referência em operações especiais.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">⚡</span>
+                    <h3>Operações Especiais</h3>
+                    <p>Especializados em situações de alto risco, controle de distúrbios, operações táticas e apoio estratégico ao policiamento ostensivo da cidade.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🛡️</span>
+                    <h3>Tropa de Elite</h3>
+                    <p>Formada pelos melhores e mais dedicados policiais, com rigoroso processo seletivo, treinamento intensivo e equipamentos de última geração.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="material-estudos" class="section">
+        <div class="container">
+            <h2 class="section-title">Material de Estudos</h2>
+            <p class="section-subtitle">Conteúdo essencial para formação e capacitação da ROTA</p>
+            
+            <!-- Códigos Q -->
+            <div class="hierarchy" style="margin-bottom: 3rem;">
+                <h3>📻 CÓDIGOS Q - COMUNICAÇÃO POLICIAL</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                    <div class="rank">
+                        <span class="rank-name">QAP</span>
+                        <span class="rank-abbr">Estou na escuta / Atento</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">QRR</span>
+                        <span class="rank-abbr">Pedido de socorro / Urgência</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">QSL</span>
+                        <span class="rank-abbr">Recebi e compreendi</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">QTH</span>
+                        <span class="rank-abbr">Qual sua localização?</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">QRX</span>
+                        <span class="rank-abbr">Aguarde, não transmita</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">QRT</span>
+                        <span class="rank-abbr">Suspendo transmissão</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">QSY</span>
+                        <span class="rank-abbr">Mude para outra frequência</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">QTC</span>
+                        <span class="rank-abbr">Tenho mensagem para você</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Códigos de Ocorrência -->
+            <div class="hierarchy" style="margin-bottom: 3rem;">
+                <h3>🚨 CÓDIGOS DE OCORRÊNCIA</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                    <div class="rank">
+                        <span class="rank-name">Código 180</span>
+                        <span class="rank-abbr">Roubo em andamento</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">Código 157</span>
+                        <span class="rank-abbr">Assalto à mão armada</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">Código 121</span>
+                        <span class="rank-abbr">Homicídio</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">Código 213</span>
+                        <span class="rank-abbr">Estupro</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">Código 155</span>
+                        <span class="rank-abbr">Furto</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">Código 129</span>
+                        <span class="rank-abbr">Lesão corporal</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">Código 147</span>
+                        <span class="rank-abbr">Ameaça</span>
+                    </div>
+                    <div class="rank">
+                        <span class="rank-name">Código 12</span>
+                        <span class="rank-abbr">Porte ilegal de arma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Procedimentos Operacionais -->
+            <div class="grid">
+                <div class="card">
+                    <span class="card-icon">👮‍♂️</span>
+                    <h3>Abordagem Policial</h3>
+                    <p><strong>Sequência correta:</strong><br>
+                    1. Identificação da situação<br>
+                    2. Aproximação segura<br>
+                    3. Comando verbal claro<br>
+                    4. Revista pessoal (se necessário)<br>
+                    5. Checagem de documentos<br>
+                    6. Procedimento adequado</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🚔</span>
+                    <h3>Perseguição Policial</h3>
+                    <p><strong>Protocolo:</strong><br>
+                    1. Comunicar à base (QTH, direção)<br>
+                    2. Solicitar apoio<br>
+                    3. Manter distância segura<br>
+                    4. Evitar riscos à população<br>
+                    5. Coordenar com outras viaturas<br>
+                    6. Aguardar autorização para interceptar</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">⚠️</span>
+                    <h3>Situação com Reféns</h3>
+                    <p><strong>Procedimento:</strong><br>
+                    1. Isolar a área<br>
+                    2. Comunicar QRR<br>
+                    3. Solicitar negociador<br>
+                    4. Evacuar civis próximos<br>
+                    5. Estabelecer perímetro<br>
+                    6. Aguardar comando superior</p>
+                </div>
+            </div>
+
+            <!-- Código Penal Resumido -->
+            <div class="hierarchy" style="margin-bottom: 3rem;">
+                <h3>⚖️ CÓDIGO PENAL - PRINCIPAIS ARTIGOS</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1rem;">
+                    <div class="rank" style="flex-direction: column; text-align: left;">
+                        <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 0.5rem;">
+                            <strong>Art. 121 - Homicídio</strong>
+                            <span class="rank-abbr">6 a 20 anos</span>
+                        </div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Matar alguém (simples: 6-20 anos, qualificado: 12-30 anos)</div>
+                    </div>
+                    <div class="rank" style="flex-direction: column; text-align: left;">
+                        <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 0.5rem;">
+                            <strong>Art. 157 - Roubo</strong>
+                            <span class="rank-abbr">4 a 10 anos</span>
+                        </div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Subtrair coisa móvel alheia com violência ou grave ameaça</div>
+                    </div>
+                    <div class="rank" style="flex-direction: column; text-align: left;">
+                        <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 0.5rem;">
+                            <strong>Art. 155 - Furto</strong>
+                            <span class="rank-abbr">1 a 4 anos</span>
+                        </div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Subtrair coisa móvel alheia, para si ou para outrem</div>
+                    </div>
+                    <div class="rank" style="flex-direction: column; text-align: left;">
+                        <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 0.5rem;">
+                            <strong>Art. 213 - Estupro</strong>
+                            <span class="rank-abbr">6 a 10 anos</span>
+                        </div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Constranger alguém, mediante violência ou grave ameaça</div>
+                    </div>
+                    <div class="rank" style="flex-direction: column; text-align: left;">
+                        <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 0.5rem;">
+                            <strong>Art. 129 - Lesão Corporal</strong>
+                            <span class="rank-abbr">3 meses a 1 ano</span>
+                        </div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Ofender a integridade corporal ou a saúde de outrem</div>
+                    </div>
+                    <div class="rank" style="flex-direction: column; text-align: left;">
+                        <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 0.5rem;">
+                            <strong>Art. 147 - Ameaça</strong>
+                            <span class="rank-abbr">1 a 6 meses</span>
+                        </div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Ameaçar alguém, por palavra, escrito ou gesto</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direitos Miranda -->
+            <div class="hierarchy" style="margin-bottom: 3rem;">
+                <h3>🗣️ DIREITOS MIRANDA</h3>
+                <div class="rank" style="flex-direction: column; text-align: left; padding: 2rem;">
+                    <p style="margin-bottom: 1rem; font-weight: bold; color: var(--primary-gold);">
+                        Deve ser lido ANTES de qualquer interrogatório após a prisão:
+                    </p>
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 10px; border-left: 4px solid var(--primary-gold);">
+                        <p style="margin-bottom: 1rem;"><strong>"Você tem o direito de permanecer calado.</strong></p>
+                        <p style="margin-bottom: 1rem;">Tudo o que disser pode e será usado contra você em tribunal.</p>
+                        <p style="margin-bottom: 1rem;">Você tem direito a um advogado.</p>
+                        <p>Se não puder pagar um advogado, um será nomeado para você."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hierarquia de Comando -->
+            <div class="hierarchy">
+                <h3>📋 CADEIA DE COMANDO - ROTA</h3>
+                <div style="background: rgba(255, 215, 0, 0.1); padding: 2rem; border-radius: 15px; margin-top: 1rem;">
+                    <p style="margin-bottom: 1rem; text-align: center; font-weight: bold;">
+                        <span style="color: var(--primary-gold);">Ordem de Comando:</span>
+                        Coronel → Tenente-Coronel → Major → Capitão → 1º Tenente → 2º Tenente → Aspirante → Subtenente → 1º Sargento → 2º Sargento → 3º Sargento → Cabo → Soldado
+                    </p>
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <p style="opacity: 0.9; font-style: italic;">
+                            "Respeite a hierarquia, siga as ordens superiores e mantenha a disciplina militar"
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dicas de Estudo -->
+            <div class="grid" style="margin-top: 3rem;">
+                <div class="card">
+                    <span class="card-icon">📚</span>
+                    <h3>Como Estudar</h3>
+                    <p>• Decore os códigos Q principais<br>
+                    • Pratique cenários de RP<br>
+                    • Estude o Código Penal do servidor<br>
+                    • Assista operações da ROTA<br>
+                    • Participe de treinamentos</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🎯</span>
+                    <h3>Dicas de Prova</h3>
+                    <p>• Leia atentamente cada pergunta<br>
+                    • Na dúvida, marque "Não sei"<br>
+                    • Conhecimento honesto é valorizado<br>
+                    • Foque nos procedimentos básicos<br>
+                    • Seja sincero sobre suas limitações</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">⚡</span>
+                    <h3>Material Complementar</h3>
+                    <p>• Manual da ROTA (Discord)<br>
+                    • Vídeos de treinamento<br>
+                    • Simulações práticas<br>
+                    • Mentoria com veteranos<br>
+                    • Atualização constante das leis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="formulario" class="form-section">
+        <div class="container">
+            <h2 class="section-title">Formulário de Candidatura</h2>
+            <p class="section-subtitle">Preencha todos os campos com informações verdadeiras e detalhadas</p>
+            
+            <div class="form-container">
+                <form id="rotaForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo *</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="idade">Idade *</label>
+                            <input type="number" id="idade" name="idade" min="16" max="65" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="discord">Discord *</label>
+                            <input type="text" id="discord" name="discord" placeholder="usuario#1234" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="personagem">Nome do Personagem *</label>
+                            <input type="text" id="personagem" name="personagem" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cidade">Cidade/Estado</label>
+                            <input type="text" id="cidade" name="cidade" placeholder="São Paulo, SP">
+                        </div>
+                        <div class="form-group">
+                            <label for="tempo-servidor">Há quanto tempo joga no Brasilândia RP? *</label>
+                            <select id="tempo-servidor" name="tempo-servidor" required>
+                                <option value="">Selecione...</option>
+                                <option value="menos-1-mes">Menos de 1 mês</option>
+                                <option value="1-3-meses">1 a 3 meses</option>
+                                <option value="3-6-meses">3 a 6 meses</option>
+                                <option value="6-12-meses">6 meses a 1 ano</option>
+                                <option value="mais-1-ano">Mais de 1 ano</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="experiencia">Experiência em RP Policial *</label>
+                            <select id="experiencia" name="experiencia" required>
+                                <option value="">Selecione...</option>
+                                <option value="nenhuma">Nenhuma</option>
+                                <option value="pouca">Pouca (1-3 meses)</option>
+                                <option value="moderada">Moderada (3-12 meses)</option>
+                                <option value="experiente">Experiente (1+ anos)</option>
+                                <option value="veterano">Veterano (2+ anos)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="disponibilidade">Disponibilidade Semanal *</label>
+                            <select id="disponibilidade" name="disponibilidade" required>
+                                <option value="">Selecione...</option>
+                                <option value="10h">Até 10 horas</option>
+                                <option value="20h">10-20 horas</option>
+                                <option value="30h">20-30 horas</option>
+                                <option value="40h">30-40 horas</option>
+                                <option value="40h+">Mais de 40 horas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="horario-preferido">Horário preferido para patrulhamento *</label>
+                            <select id="horario-preferido" name="horario-preferido" required>
+                                <option value="">Selecione...</option>
+                                <option value="manha">Manhã (6h às 12h)</option>
+                                <option value="tarde">Tarde (12h às 18h)</option>
+                                <option value="noite">Noite (18h às 00h)</option>
+                                <option value="madrugada">Madrugada (00h às 6h)</option>
+                                <option value="flexivel">Flexível (qualquer horário)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="organizacao-anterior">Trabalhou em alguma organização antes? *</label>
+                            <select id="organizacao-anterior" name="organizacao-anterior" required>
+                                <option value="">Selecione...</option>
+                                <option value="nenhuma">Nenhuma</option>
+                                <option value="policia">Polícia (PM/PC/PRF)</option>
+                                <option value="hospital">Hospital/SAMU</option>
+                                <option value="mecanica">Mecânica</option>
+                                <option value="crime">Organização criminosa</option>
+                                <option value="governo">Governo/Prefeitura</option>
+                                <option value="outra">Outra</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="possui-mic">Possui microfone de qualidade? *</label>
+                            <select id="possui-mic" name="possui-mic" required>
+                                <option value="">Selecione...</option>
+                                <option value="sim-otimo">Sim, ótima qualidade</option>
+                                <option value="sim-bom">Sim, boa qualidade</option>
+                                <option value="sim-regular">Sim, qualidade regular</option>
+                                <option value="nao">Não possuo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="conhece-leis">Conhecimento das leis do servidor (0-10) *</label>
+                            <select id="conhece-leis" name="conhece-leis" required>
+                                <option value="">Selecione...</option>
+                                <option value="0-2">0-2 (Muito pouco)</option>
+                                <option value="3-4">3-4 (Pouco)</option>
+                                <option value="5-6">5-6 (Razoável)</option>
+                                <option value="7-8">7-8 (Bom)</option>
+                                <option value="9-10">9-10 (Excelente)</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="motivacao">Por que deseja ingressar na ROTA? *</label>
+                            <textarea id="motivacao" name="motivacao" placeholder="Descreva suas motivações, objetivos e o que espera contribuir..." required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="experiencia-previa">Experiência Prévia em Servidores de RP</label>
+                            <textarea id="experiencia-previa" name="experiencia-previa" placeholder="Descreva sua experiência em outros servidores, cargos ocupados, realizações, etc."></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="situacao-perseguicao">Como reagiria em uma perseguição de alto risco? *</label>
+                            <textarea id="situacao-perseguicao" name="situacao-perseguicao" placeholder="Descreva como conduziria uma perseguição, comunicação com base, cuidados com civis..." required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="situacao-refens">Como agiria em uma situação com reféns? *</label>
+                            <textarea id="situacao-refens" name="situacao-refens" placeholder="Descreva sua estratégia, comunicação, negociação e cuidados..." required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="situacao-confronto">Como procederia em um confronto armado? *</label>
+                            <textarea id="situacao-confronto" name="situacao-confronto" placeholder="Descreva táticas, comunicação com equipe, prioridades..." required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="qualidades">Principais qualidades para a função *</label>
+                            <textarea id="qualidades" name="qualidades" placeholder="Liste suas principais qualidades como liderança, trabalho em equipe, calma sob pressão, etc." required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="objetivos">Quais são seus objetivos na ROTA? *</label>
+                            <textarea id="objetivos" name="objetivos" placeholder="Descreva seus objetivos de curto e longo prazo na corporação..." required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="observacoes">Observações adicionais</label>
+                            <textarea id="observacoes" name="observacoes" placeholder="Algo mais que gostaria de acrescentar, horários específicos, limitações, etc."></textarea>
+                        </div>
+                    </div>
+
+                    <div style="margin: 3rem 0; padding: 2rem; background: rgba(255, 215, 0, 0.1); border-radius: 15px; border: 1px solid rgba(255, 215, 0, 0.3);">
+                        <h3 style="color: var(--primary-gold); margin-bottom: 2rem; text-align: center; font-size: 1.5rem;">
+                            📻 TESTE DE CONHECIMENTO - CÓDIGOS POLICIAIS
+                        </h3>
+                        <p style="text-align: center; margin-bottom: 2rem; opacity: 0.9;">
+                            Demonstre seu conhecimento sobre códigos Q e procedimentos policiais
+                        </p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="qrr-significado">O que significa QRR? *</label>
+                                <select id="qrr-significado" name="qrr-significado" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="correto">Pedido de socorro/urgência</option>
+                                    <option value="incorreto1">Tudo em ordem</option>
+                                    <option value="incorreto2">Aguardando ordens</option>
+                                    <option value="incorreto3">Saindo de serviço</option>
+                                    <option value="nao-sei">Não sei</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="qap-significado">O que significa QAP? *</label>
+                                <select id="qap-significado" name="qap-significado" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="incorreto1">Pedido de reforço</option>
+                                    <option value="correto">Estou na escuta/atento</option>
+                                    <option value="incorreto2">Terminando transmissão</option>
+                                    <option value="incorreto3">Mudando frequência</option>
+                                    <option value="nao-sei">Não sei</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="qsl-significado">O que significa QSL? *</label>
+                                <select id="qsl-significado" name="qsl-significado" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="incorreto1">Solicito apoio</option>
+                                    <option value="incorreto2">Aguarde um momento</option>
+                                    <option value="correto">Recebi e compreendi</option>
+                                    <option value="incorreto3">Repetir mensagem</option>
+                                    <option value="nao-sei">Não sei</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="qth-significado">O que significa QTH? *</label>
+                                <select id="qth-significado" name="qth-significado" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="incorreto1">Qual sua situação?</option>
+                                    <option value="correto">Qual sua localização?</option>
+                                    <option value="incorreto2">Quantos suspeitos?</option>
+                                    <option value="incorreto3">Qual o horário?</option>
+                                    <option value="nao-sei">Não sei</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="qrx-significado">O que significa QRX? *</label>
+                                <select id="qrx-significado" name="qrx-significado" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="incorreto1">Solicito backup</option>
+                                    <option value="incorreto2">Missão cumprida</option>
+                                    <option value="incorreto3">Mudando de setor</option>
+                                    <option value="correto">Aguarde, não transmita</option>
+                                    <option value="nao-sei">Não sei</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="qrt-significado">O que significa QRT? *</label>
+                                <select id="qrt-significado" name="qrt-significado" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="correto">Suspendo transmissão</option>
+                                    <option value="incorreto1">Pedido urgente</option>
+                                    <option value="incorreto2">Trânsito liberado</option>
+                                    <option value="incorreto3">Requer transporte</option>
+                                    <option value="nao-sei">Não sei</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="codigo-180">Em uma ocorrência código 180, qual procedimento correto? *</label>
+                            <select id="codigo-180" name="codigo-180" required>
+                                <option value="">Selecione...</option>
+                                <option value="correto">Roubo em andamento - resposta imediata com sirene</option>
+                                <option value="incorreto1">Acidente de trânsito - resposta normal</option>
+                                <option value="incorreto2">Briga de bar - avaliar situação</option>
+                                <option value="incorreto3">Perturbação do sossego - resposta lenta</option>
+                                <option value="nao-sei">Não sei</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="abordagem-procedimento">Qual a sequência correta de uma abordagem policial? *</label>
+                            <select id="abordagem-procedimento" name="abordagem-procedimento" required>
+                                <option value="">Selecione...</option>
+                                <option value="correto">Identificação → Revista → Checagem → Procedimento</option>
+                                <option value="incorreto1">Revista → Identificação → Checagem → Procedimento</option>
+                                <option value="incorreto2">Checagem → Identificação → Revista → Procedimento</option>
+                                <option value="incorreto3">Procedimento → Revista → Identificação → Checagem</option>
+                                <option value="nao-sei">Não sei</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="miranda-rights">Quando deve ser lido os direitos Miranda? *</label>
+                            <select id="miranda-rights" name="miranda-rights" required>
+                                <option value="">Selecione...</option>
+                                <option value="incorreto1">Apenas durante a prisão</option>
+                                <option value="correto">Antes de qualquer interrogatório após prisão</option>
+                                <option value="incorreto2">Só em crimes graves</option>
+                                <option value="incorreto3">Apenas se o suspeito pedir</option>
+                                <option value="nao-sei">Não sei</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="codigo-penal-conhecimento">Como você avalia seu conhecimento do Código Penal do servidor? *</label>
+                            <select id="codigo-penal-conhecimento" name="codigo-penal-conhecimento" required>
+                                <option value="">Selecione...</option>
+                                <option value="excelente">Excelente - Conheço todas as leis e artigos</option>
+                                <option value="bom">Bom - Conheço as principais leis</option>
+                                <option value="regular">Regular - Conheço o básico</option>
+                                <option value="pouco">Pouco - Sei apenas algumas leis</option>
+                                <option value="nenhum">Nenhum - Não conheço as leis</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="disponibilidade-fds" name="disponibilidade-fds">
+                        <label for="disponibilidade-fds">Tenho disponibilidade nos finais de semana</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="aceita-operacoes" name="aceita-operacoes">
+                        <label for="aceita-operacoes">Tenho interesse em participar de operações especiais</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="aceita-treinamento" name="aceita-treinamento">
+                        <label for="aceita-treinamento">Disponível para treinamentos e cursos de capacitação</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="termos" name="termos" required>
+                        <label for="termos">Declaro que as informações fornecidas são verdadeiras e aceito os termos da ROTA *</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="compromisso" name="compromisso" required>
+                        <label for="compromisso">Comprometo-me a seguir todas as regras, protocolos e hierarquia da corporação *</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="disciplina" name="disciplina" required>
+                        <label for="disciplina">Entendo que a ROTA exige disciplina militar e comprometimento total *</label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">🚀 ENVIAR CANDIDATURA</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="hierarquia" class="section">
+        <div class="container">
+            <h2 class="section-title">Hierarquia ROTA</h2>
+            
+            <div class="hierarchy">
+                <h3>👑 OFICIAIS SUPERIORES</h3>
+                <div class="rank">
+                    <span class="rank-name">Coronel</span>
+                    <span class="rank-abbr">CEL</span>
+                </div>
+                <div class="rank">
+                    <span class="rank-name">Tenente-Coronel</span>
+                    <span class="rank-abbr">TC</span>
+                </div>
+            </div>
+
+            <div class="hierarchy">
+                <h3>🎖️ OFICIAIS INTERMEDIÁRIOS</h3>
+                <div class="rank">
+                    <span class="rank-name">Major</span>
+                    <span class="rank-abbr">MAJ</span>
+                </div>
+                <div class="rank">
+                    <span class="rank-name">Capitão</span>
+                    <span class="rank-abbr">CAP</span>
+                </div>
+            </div>
+
+            <div class="hierarchy">
+                <h3>⭐ OFICIAIS SUBALTERNOS</h3>
+                <div class="rank">
+                    <span class="rank-name">1º Tenente</span>
+                    <span class="rank-abbr">1º TEN</span>
+                </div>
+                <div class="rank">
+                    <span class="rank-name">2º Tenente</span>
+                    <span class="rank-abbr">2º TEN</span>
+                </div>
+                <div class="rank">
+                    <span class="rank-name">Aspirante a Oficial</span>
+                    <span class="rank-abbr">ASP</span>
+                </div>
+            </div>
+
+            <div class="hierarchy">
+                <h3>🔰 PRAÇAS</h3>
+                <div class="rank">
+                    <span class="rank-name">Subtenente</span>
+                    <span class="rank-abbr">ST</span>
+                </div>
+                <div class="rank">
+                    <span class="rank-name">1º Sargento</span>
+                    <span class="rank-abbr">1º SGT</span>
+                </div>
+                <div class="rank">
+                    <span class="rank-name">2º Sargento</span>
+                    <span class="rank-abbr">2º SGT</span>
+                </div>
+                <div class="rank">
+                    <span class="rank-name">3º Sargento</span>
+                    <span class="rank-abbr">3º SGT</span>
+                </div>
+                <div class="rank">
+                    <span class="rank-name">Cabo</span>
+                    <span class="rank-abbr">CB</span>
+                </div>
+                <div class="rank">
+                    <span class="rank-name">Soldado</span>
+                    <span class="rank-abbr">SD</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="recrutamento" class="section">
+        <div class="container">
+            <h2 class="section-title">Processo de Recrutamento</h2>
+            <p class="section-subtitle">Um processo rigoroso para selecionar apenas os melhores candidatos</p>
+            <div class="grid">
+                <div class="card">
+                    <span class="card-icon">📋</span>
+                    <h3>Requisitos Básicos</h3>
+                    <p>• Ser membro ativo do Brasilândia RP<br>
+                    • Ter conhecimento em RP policial<br>
+                    • Disponibilidade mínima de 20h semanais<br>
+                    • Idade mínima de 16 anos<br>
+                    • Comprometimento e disciplina</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🎓</span>
+                    <h3>Processo Seletivo</h3>
+                    <p>• Preenchimento do formulário<br>
+                    • Análise do histórico no servidor<br>
+                    • Entrevista com superiores<br>
+                    • Teste prático de RP<br>
+                    • Período de experiência</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">💰</span>
+                    <h3>Benefícios</h3>
+                    <p>• Salário diferenciado no servidor<br>
+                    • Acesso a equipamentos exclusivos<br>
+                    • Participação em operações especiais<br>
+                    • Crescimento na hierarquia<br>
+                    • Prestígio e reconhecimento</p>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Patrulhamento Ativo</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Comprometimento</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">+200</span>
+                    <span class="stat-label">Operações Realizadas</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Taxa de Sucesso</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-content">
+                <h2>ROTA - Brasilândia RP</h2>
+                <p>Servindo e Protegendo com Honra, Disciplina e Excelência</p>
+                <p style="margin-top: 2rem; opacity: 0.8; font-style: italic;">
+                    "A ordem é a base da civilização, e nós somos os guardiões dessa ordem"
+                </p>
+                <div class="social-links">
+                    <a href="https://discord.gg/8aQbZnfxMq" class="social-link">📞 Discord Principal</a>
+                    <a href="#" class="social-link">📰 Notícias ROTA</a>
+                </div>
+                <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.6;">
+                    © 2024 ROTA - Todos os direitos reservados | Brasilândia RP
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Panel -->
+    <div id="adminOverlay" class="admin-overlay">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <h2 class="admin-title">🔐 Painel Administrativo ROTA</h2>
+                <button class="close-admin" onclick="closeAdminPanel()">✖ Fechar</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="login-form">
+                <h3 style="color: var(--primary-gold); margin-bottom: 2rem;">🛡️ Acesso Restrito</h3>
+                <input type="password" id="adminPassword" class="login-input" placeholder="Senha de Administrador" />
+                <button class="login-btn" onclick="adminLogin()">🚀 ENTRAR</button>
+                <p style="margin-top: 1rem; opacity: 0.7; font-size: 0.9rem;">Acesso restrito apenas para comandantes da ROTA</p>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="adminDashboard" class="submissions-container">
+                <div class="stats-admin">
+                    <div class="stat-admin">
+                        <div class="stat-admin-number" id="totalSubmissions">0</div>
+                        <div>Total de Inscrições</div>
+                    </div>
+                    <div class="stat-admin">
+                        <div class="stat-admin-number" id="pendingSubmissions">0</div>
+                        <div>Pendentes</div>
+                    </div>
+                    <div class="stat-admin">
+                        <div class="stat-admin-number" id="approvedSubmissions">0</div>
+                        <div>Aprovadas</div>
+                    </div>
+                    <div class="stat-admin">
+                        <div class="stat-admin-number" id="rejectedSubmissions">0</div>
+                        <div>Rejeitadas</div>
+                    </div>
+                </div>
+
+                <div class="admin-actions" style="margin-bottom: 2rem;">
+                    <button class="action-btn approve-btn" onclick="exportSubmissions()">📊 Exportar Dados</button>
+                    <button class="action-btn reject-btn" onclick="clearAllSubmissions()" style="margin-left: 1rem;">🗑️ Limpar Todos</button>
+                </div>
+
+                <div id="submissionsList">
+                    <p style="text-align: center; opacity: 0.7; padding: 2rem;">Nenhuma inscrição encontrada.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ====== SISTEMA DE ARMAZENAMENTO LOCAL ======
+        const ADMIN_PASSWORD = "ROTA2024"; // Altere esta senha!
+        let submissions = [];
+        let isAdminLoggedIn = false;
+
+        // Carrega submissões do armazenamento (simulado)
+        function loadSubmissions() {
+            const stored = localStorage.getItem('rotaSubmissions');
+            if (stored) {
+                submissions = JSON.parse(stored);
+            }
+        }
+
+        // Salva submissões no armazenamento (simulado)  
+        function saveSubmissions() {
+            localStorage.setItem('rotaSubmissions', JSON.stringify(submissions));
+        }
+
+        // ====== FUNÇÕES DO PAINEL ADMIN ======
+        function calculateTestScore(submission) {
+            let score = 0;
+            const correctAnswers = [
+                'qrrSignificado', 'qapSignificado', 'qslSignificado', 
+                'qthSignificado', 'qrxSignificado', 'qrtSignificado',
+                'codigo180', 'abordagemProcedimento', 'mirandaRights'
+            ];
+            
+            correctAnswers.forEach(field => {
+                if (submission[field] === 'correto') score++;
+            });
+            
+            return score;
+        }
+
+        function showAdminPanel() {
+            document.getElementById('adminOverlay').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            loadSubmissions();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            isAdminLoggedIn = false;
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('adminDashboard').style.display = 'none';
+        }
+
+        function adminLogin() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === ADMIN_PASSWORD) {
+                isAdminLoggedIn = true;
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                loadAdminDashboard();
+            } else {
+                alert('❌ Senha incorreta! Acesso negado.');
+                document.getElementById('adminPassword').style.borderColor = '#dc3545';
+            }
+        }
+
+        function loadAdminDashboard() {
+            updateAdminStats();
+            displaySubmissions();
+        }
+
+        function updateAdminStats() {
+            const total = submissions.length;
+            const pending = submissions.filter(s => s.status === 'pending').length;
+            const approved = submissions.filter(s => s.status === 'approved').length;
+            const rejected = submissions.filter(s => s.status === 'rejected').length;
+
+            document.getElementById('totalSubmissions').textContent = total;
+            document.getElementById('pendingSubmissions').textContent = pending;
+            document.getElementById('approvedSubmissions').textContent = approved;
+            document.getElementById('rejectedSubmissions').textContent = rejected;
+        }
+
+        function displaySubmissions() {
+            const container = document.getElementById('submissionsList');
+            
+            if (submissions.length === 0) {
+                container.innerHTML = '<p style="text-align: center; opacity: 0.7; padding: 2rem;">Nenhuma inscrição encontrada.</p>';
+                return;
+            }
+
+            let html = '';
+            submissions.forEach((submission, index) => {
+                const statusClass = `status-${submission.status}`;
+                const statusText = {
+                    pending: 'Pendente',
+                    approved: 'Aprovada',
+                    rejected: 'Rejeitada'
+                };
+
+                html += `
+                    <div class="submission-card">
+                        <div class="submission-header">
+                            <div>
+                                <strong>${submission.nome}</strong> - ${submission.personagem}
+                            </div>
+                            <div>
+                                <span class="submission-status ${statusClass}">${statusText[submission.status]}</span>
+                                <small style="margin-left: 1rem; opacity: 0.7;">${submission.timestamp}</small>
+                            </div>
+                        </div>
+                        <div class="submission-body">
+                            <div class="submission-field">
+                                <div class="field-label">📧 Discord:</div>
+                                <div class="field-value">${submission.discord}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">🎂 Idade:</div>
+                                <div class="field-value">${submission.idade} anos</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">🌍 Cidade:</div>
+                                <div class="field-value">${submission.cidade || 'Não informado'}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">⏰ Tempo no servidor:</div>
+                                <div class="field-value">${submission.tempoServidor}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">🎖️ Experiência RP Policial:</div>
+                                <div class="field-value">${submission.experiencia}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">📅 Disponibilidade:</div>
+                                <div class="field-value">${submission.disponibilidade}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">🕐 Horário preferido:</div>
+                                <div class="field-value">${submission.horarioPreferido}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">🏢 Organização anterior:</div>
+                                <div class="field-value">${submission.organizacaoAnterior}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">🎤 Possui microfone:</div>
+                                <div class="field-value">${submission.possuiMic}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">⚖️ Conhecimento das leis:</div>
+                                <div class="field-value">${submission.conheceLeis}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">💭 Motivação:</div>
+                                <div class="field-value">${submission.motivacao}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">📋 Experiência Prévia:</div>
+                                <div class="field-value">${submission.experienciaPrevia || 'Não informado'}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">🚗 Situação - Perseguição:</div>
+                                <div class="field-value">${submission.situacaoPerseguicao}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">👥 Situação - Reféns:</div>
+                                <div class="field-value">${submission.situacaoRefens}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">🔫 Situação - Confronto:</div>
+                                <div class="field-value">${submission.situacaoConfronto}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">⭐ Qualidades:</div>
+                                <div class="field-value">${submission.qualidades}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">🎯 Objetivos:</div>
+                                <div class="field-value">${submission.objetivos}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">📝 Observações:</div>
+                                <div class="field-value">${submission.observacoes || 'Nenhuma'}</div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">📻 <strong>TESTE DE CÓDIGOS:</strong></div>
+                                <div class="field-value">
+                                    <strong>QRR:</strong> ${submission.qrrSignificado} ${submission.qrrSignificado === 'correto' ? '✅' : '❌'}<br>
+                                    <strong>QAP:</strong> ${submission.qapSignificado} ${submission.qapSignificado === 'correto' ? '✅' : '❌'}<br>
+                                    <strong>QSL:</strong> ${submission.qslSignificado} ${submission.qslSignificado === 'correto' ? '✅' : '❌'}<br>
+                                    <strong>QTH:</strong> ${submission.qthSignificado} ${submission.qthSignificado === 'correto' ? '✅' : '❌'}<br>
+                                    <strong>QRX:</strong> ${submission.qrxSignificado} ${submission.qrxSignificado === 'correto' ? '✅' : '❌'}<br>
+                                    <strong>QRT:</strong> ${submission.qrtSignificado} ${submission.qrtSignificado === 'correto' ? '✅' : '❌'}<br>
+                                    <strong>Código 180:</strong> ${submission.codigo180} ${submission.codigo180 === 'correto' ? '✅' : '❌'}<br>
+                                    <strong>Abordagem:</strong> ${submission.abordagemProcedimento} ${submission.abordagemProcedimento === 'correto' ? '✅' : '❌'}<br>
+                                    <strong>Miranda:</strong> ${submission.mirandaRights} ${submission.mirandaRights === 'correto' ? '✅' : '❌'}<br>
+                                    <strong>Código Penal:</strong> ${submission.codigoPenalConhecimento}
+                                </div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">🎯 <strong>PONTUAÇÃO:</strong></div>
+                                <div class="field-value">
+                                    <span style="font-size: 1.2rem; font-weight: bold; color: var(--primary-gold);">
+                                        ${calculateTestScore(submission)}/9 acertos (${Math.round(calculateTestScore(submission)/9*100)}%)
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="submission-field">
+                                <div class="field-label">✅ Opções selecionadas:</div>
+                                <div class="field-value">
+                                    ${submission.disponibilidadeFds ? '• Disponível finais de semana<br>' : ''}
+                                    ${submission.aceitaOperacoes ? '• Interesse em operações especiais<br>' : ''}
+                                    ${submission.aceitaTreinamento ? '• Disponível para treinamentos<br>' : ''}
+                                </div>
+                            </div>
+                            <div class="submission-actions">
+                                <button class="action-btn approve-btn" onclick="updateSubmissionStatus(${index}, 'approved')">
+                                    ✅ Aprovar
+                                </button>
+                                <button class="action-btn reject-btn" onclick="updateSubmissionStatus(${index}, 'rejected')">
+                                    ❌ Rejeitar
+                                </button>
+                                <button class="action-btn pending-btn" onclick="updateSubmissionStatus(${index}, 'pending')">
+                                    ⏳ Pendente
+                                </button>
+                                <button class="action-btn" onclick="deleteSubmission(${index})" style="background: #6c757d; color: white;">
+                                    🗑️ Excluir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function updateSubmissionStatus(index, status) {
+            submissions[index].status = status;
+            saveSubmissions();
+            loadAdminDashboard();
+        }
+
+        function deleteSubmission(index) {
+            if (confirm('Tem certeza que deseja excluir esta inscrição?')) {
+                submissions.splice(index, 1);
+                saveSubmissions();
+                loadAdminDashboard();
+            }
+        }
+
+        function exportSubmissions() {
+            const data = submissions.map(s => ({
+                Nome: s.nome,
+                Personagem: s.personagem,
+                Discord: s.discord,
+                Idade: s.idade,
+                Experiencia: s.experiencia,
+                Disponibilidade: s.disponibilidade,
+                Status: s.status,
+                Data: s.timestamp
+            }));
+            
+            const csv = convertToCSV(data);
+            downloadCSV(csv, 'inscricoes_rota.csv');
+        }
+
+        function convertToCSV(data) {
+            const headers = Object.keys(data[0]).join(',');
+            const rows = data.map(obj => Object.values(obj).join(',')).join('\n');
+            return headers + '\n' + rows;
+        }
+
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.setAttribute('hidden', '');
+            a.setAttribute('href', url);
+            a.setAttribute('download', filename);
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function clearAllSubmissions() {
+            if (confirm('⚠️ ATENÇÃO! Isso irá apagar TODAS as inscrições. Confirma?')) {
+                submissions = [];
+                saveSubmissions();
+                loadAdminDashboard();
+            }
+        }
+
+        // ====== RESTO DO CÓDIGO ORIGINAL ======
+        // Smooth scrolling para links de navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animação de entrada nos elementos quando visíveis
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar animação aos elementos
+        document.querySelectorAll('.card, .hierarchy, .stat, .form-container').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            observer.observe(el);
+        });
+
+        // Efeito de hover nas estatísticas
+        document.querySelectorAll('.stat-number').forEach(stat => {
+            stat.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.2) rotateY(5deg)';
+                this.style.transition = 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            
+            stat.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotateY(0deg)';
+            });
+        });
+
+        // Validação e envio do formulário
+        document.getElementById('rotaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validação básica
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#DC143C';
+                    field.style.boxShadow = '0 0 10px rgba(220, 20, 60, 0.3)';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = 'rgba(255, 215, 0, 0.3)';
+                    field.style.boxShadow = 'none';
+                }
+            });
+            
+            if (isValid) {
+                // Coletar dados do formulário
+                const formData = {
+                    nome: document.getElementById('nome').value,
+                    idade: document.getElementById('idade').value,
+                    discord: document.getElementById('discord').value,
+                    personagem: document.getElementById('personagem').value,
+                    cidade: document.getElementById('cidade').value,
+                    tempoServidor: document.getElementById('tempo-servidor').value,
+                    experiencia: document.getElementById('experiencia').value,
+                    disponibilidade: document.getElementById('disponibilidade').value,
+                    horarioPreferido: document.getElementById('horario-preferido').value,
+                    organizacaoAnterior: document.getElementById('organizacao-anterior').value,
+                    possuiMic: document.getElementById('possui-mic').value,
+                    conheceLeis: document.getElementById('conhece-leis').value,
+                    motivacao: document.getElementById('motivacao').value,
+                    experienciaPrevia: document.getElementById('experiencia-previa').value,
+                    situacaoPerseguicao: document.getElementById('situacao-perseguicao').value,
+                    situacaoRefens: document.getElementById('situacao-refens').value,
+                    situacaoConfronto: document.getElementById('situacao-confronto').value,
+                    qualidades: document.getElementById('qualidades').value,
+                    objetivos: document.getElementById('objetivos').value,
+                    observacoes: document.getElementById('observacoes').value,
+                    qrrSignificado: document.getElementById('qrr-significado').value,
+                    qapSignificado: document.getElementById('qap-significado').value,
+                    qslSignificado: document.getElementById('qsl-significado').value,
+                    qthSignificado: document.getElementById('qth-significado').value,
+                    qrxSignificado: document.getElementById('qrx-significado').value,
+                    qrtSignificado: document.getElementById('qrt-significado').value,
+                    codigo180: document.getElementById('codigo-180').value,
+                    abordagemProcedimento: document.getElementById('abordagem-procedimento').value,
+                    mirandaRights: document.getElementById('miranda-rights').value,
+                    codigoPenalConhecimento: document.getElementById('codigo-penal-conhecimento').value,
+                    disponibilidadeFds: document.getElementById('disponibilidade-fds').checked,
+                    aceitaOperacoes: document.getElementById('aceita-operacoes').checked,
+                    aceitaTreinamento: document.getElementById('aceita-treinamento').checked,
+                    status: 'pending',
+                    timestamp: new Date().toLocaleString('pt-BR')
+                };
+
+                // Salvar no sistema
+                submissions.push(formData);
+                saveSubmissions();
+                
+                // Simular envio do formulário
+                const submitBtn = this.querySelector('.submit-btn');
+                const originalText = submitBtn.textContent;
+                
+                submitBtn.textContent = '🔄 ENVIANDO...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    submitBtn.textContent = '✅ CANDIDATURA ENVIADA!';
+                    submitBtn.style.background = 'linear-gradient(135deg, #32CD32, #228B22)';
+                    
+                    setTimeout(() => {
+                        alert('Formulário enviado com sucesso! Aguarde contato da equipe ROTA.');
+                        this.reset();
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.style.background = 'linear-gradient(135deg, var(--primary-gold), var(--primary-orange))';
+                    }, 2000);
+                }, 1500);
+            } else {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+            }
+        });
+
+        // Efeito de typing no hero
+        const heroTitle = document.querySelector('.hero h2');
+        const originalText = heroTitle.textContent;
+        heroTitle.textContent = '';
+        
+        let i = 0;
+        const typingEffect = setInterval(() => {
+            heroTitle.textContent += originalText.charAt(i);
+            i++;
+            if (i >= originalText.length) {
+                clearInterval(typingEffect);
+            }
+        }, 200);
+
+        // Parallax effect no scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.hero-particles .particle');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = (index + 1) * 0.5;
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Contador animado para as estatísticas
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (element.textContent.includes('%') ? '%' : element.textContent.includes('+') ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (element.textContent.includes('%') ? '%' : element.textContent.includes('+') ? '+' : '');
+                }
+            }, 20);
+        }
+
+        // Ativar contador quando a seção de stats for visível
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        const number = parseInt(text.replace(/[^0-9]/g, ''));
+                        if (number && !stat.dataset.animated) {
+                            stat.dataset.animated = 'true';
+                            stat.textContent = '0' + text.replace(/[0-9]/g, '');
+                            animateCounter(stat, number);
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stats').forEach(stats => {
+            statsObserver.observe(stats);
+        });
+
+        // Carregar dados ao iniciar
+        window.addEventListener('load', () => {
+            loadSubmissions();
+        });
+    </script>
+</body>
+</html>
